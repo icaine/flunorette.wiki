@@ -3,6 +3,17 @@ Flunorette mirrors usage patterns of [Nette Database](http://doc.nette.org/en/2.
 
 **Here i will try cover features that Flunorette differs from Nette Database.**
 
+## Download
+
+### Composer ###
+```json
+require: {
+    "icaine/flunerete": "~1.0"
+}
+```
+### Download
+[Here](https://github.com/icaine/flunorette/releases).
+
 ## Creating Connection:
 ```php
 //The Flunorette\Connection class is a wrapper around the PDO and represents a connection to the database
@@ -23,6 +34,9 @@ $connection = new Flunorette\Connection($dsn, [$user], [$password], [$options]);
 
 ### Via [NetteExtension](http://api.nette.org/2.0/Nette.DI.Extensions.NetteExtension.html):
 ```yaml
+extensions:
+    flunorette: Flunorette\Bridges\Nette\FlunoretteExtension
+
 flunorette:
     default:
         dsn:        "mysql:host=127.0.0.1;dbname=test"
