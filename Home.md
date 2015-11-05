@@ -199,9 +199,6 @@ $selection = $this->getBaseSelection()
 - Hints when wrong direction of relation is used (e.g. `$articles->where('article_tag.tag_id', $tagIds)` will tell you that wrong direction is used - correct is `$articles->where('article_tag:tag_id', $tagIds)`).
 
 ## Hydrators
-Ever need to fetch thousands of rows at once but the creation of ActiveRows/Rows makes it damn slow and memory intensive?
-Goods news in Flunorette you can use Hydrators to fetch rows without the overhead of object creation.
-
 ```php
     // a callback can be used
     $rows = $connection->query('SELECT * FROM table')->hydrate(function (Flunorette\Statement $statement) {
@@ -212,9 +209,6 @@ Goods news in Flunorette you can use Hydrators to fetch rows without the overhea
     
     // or any of Flunorette\Hydrators\Hydrator*
     $arrayHashes = $connection->hydrate(new HydratorArrayHash(), 'SELECT * FROM table WHERE id', $ids);
-    
-    // same is valid for Selections
-    $names = $connection->table('user')->select('name')->where('id', $ids)->hydrate(new HydratorColumn());
 ```
 
 ## Selection factory
